@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@1,500&family=Montserrat:wght@500;700&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1000px;height:1500px;background:radial-gradient(ellipse at 50% 40%,#fff6f2 0%,#fbe4e2 55%,#f3cfd0 100%);font-family:Montserrat;position:relative;overflow:hidden}
+svg.deco{position:absolute;left:0;top:0;width:1000px;height:1500px}
+.frame{position:absolute;inset:34px;border:2px solid rgba(176,140,90,.55);border-radius:34px}
+.wrap{position:absolute;inset:0 0 70px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 100px}
+.bow{width:360px;margin-bottom:26px;filter:drop-shadow(0 10px 14px rgba(170,90,110,.25))}
+.kick{letter-spacing:.32em;font-weight:700;font-size:25px;color:#9e3d4a}
+.script{font-family:'Great Vibes';font-size:92px;color:#b0453f;margin:2px 0 14px}
+.h{font-family:'Playfair Display';font-weight:700;font-size:100px;line-height:1.03;color:#4a1f2a}
+.h2{font-style:italic;color:#b0453f}
+.sub{font-family:'Cormorant Garamond';font-style:italic;font-size:44px;color:#5b3a3f;margin-top:28px;line-height:1.15}
+.btn{margin-top:54px;background:linear-gradient(180deg,#c2505a,#93303e);color:#fff;font-weight:700;font-size:34px;padding:24px 60px;border-radius:60px;box-shadow:0 14px 30px rgba(140,40,60,.3);border:2px solid #e3c27a}
+.url{font-family:'Playfair Display';font-weight:700;font-size:38px;color:#4a1f2a;margin-top:36px}
+.tag{font-size:23px;color:#8a5a55;margin-top:10px}
+</style></head><body>
+<svg class="deco" id="deco" viewBox="0 0 1000 1500"></svg>
+<div class="frame"></div><div class="wrap">
+<img class="bow" src="data:image/png;base64,{{BOW}}">
+<div class="kick">{{KICK}}</div><div class="script">{{SCRIPT}}</div>
+<div class="h">{{H1}}<br><span class="h2">{{H2}}</span></div>
+<div class="sub">{{SUB}}</div><div class="btn">{{BTN}}</div>
+<div class="url">{{URL}}</div><div class="tag">La China · Oficina Rosa</div>
+</div>
+<script>(()=>{
+let seed=7;const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+const S=document.getElementById('deco');let h='';
+h+=`<defs>
+<radialGradient id="op" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffe3ec"/><stop offset=".45" stop-color="#ef9fb8"/><stop offset="1" stop-color="#c9607f"/></radialGradient>
+<radialGradient id="or" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#f6a0a0"/><stop offset=".5" stop-color="#c23a46"/><stop offset="1" stop-color="#7d1d2b"/></radialGradient>
+<radialGradient id="og" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff4cf"/><stop offset=".5" stop-color="#e1bd6a"/><stop offset="1" stop-color="#a77d2f"/></radialGradient>
+<linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#a77d2f"/><stop offset=".5" stop-color="#f3dc9a"/><stop offset="1" stop-color="#a77d2f"/></linearGradient></defs>`;
+function branch(x,y,ang,len,scale){ // pine sprig
+  const greens=['#2f5d45','#3b6f52','#24503b','#477d5c'];
+  const ex=x+Math.cos(ang)*len, ey=y+Math.sin(ang)*len;
+  h+=`<line x1="${x}" y1="${y}" x2="${ex}" y2="${ey}" stroke="#5a3b2a" stroke-width="${3*scale}"/>`;
+  for(let t=0.05;t<1;t+=0.022){
+    const px=x+(ex-x)*t, py=y+(ey-y)*t, nl=(26+18*(1-t))*scale;
+    for(const s of [-1,1]){const a=ang+s*(0.75+r()*0.25);
+      h+=`<line x1="${px}" y1="${py}" x2="${px+Math.cos(a)*nl}" y2="${py+Math.sin(a)*nl}" stroke="${greens[Math.floor(r()*4)]}" stroke-width="${2.4*scale}" stroke-linecap="round"/>`;}
+  }
+  for(let i=0;i<10;i++){const t=r(),a=ang+(r()-.5)*2.4,d=r()*30*scale;
+    h+=`<circle cx="${x+(ex-x)*t+Math.cos(a)*d}" cy="${y+(ey-y)*t+Math.sin(a)*d}" r="${(1.5+r()*2.5)*scale}" fill="#fff" opacity=".9"/>`;}
+}
+function orn(x,y,rad,g,hang){
+  if(hang) h+=`<line x1="${x}" y1="${y-rad-hang}" x2="${x}" y2="${y-rad}" stroke="#c9a456" stroke-width="2"/>`;
+  h+=`<rect x="${x-rad*.28}" y="${y-rad-rad*.28}" width="${rad*.56}" height="${rad*.32}" rx="3" fill="url(#cap)"/>`;
+  h+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="url(#${g})"/><ellipse cx="${x-rad*.35}" cy="${y-rad*.38}" rx="${rad*.22}" ry="${rad*.12}" fill="#fff" opacity=".7" transform="rotate(-35 ${x-rad*.35} ${y-rad*.38})"/>`;
+}
+function flake(x,y,s,o){let p='';for(let i=0;i<6;i++){const a=i*Math.PI/3;p+=`<line x1="${x}" y1="${y}" x2="${x+Math.cos(a)*s}" y2="${y+Math.sin(a)*s}"/>`;
+ const mx=x+Math.cos(a)*s*.6,my=y+Math.sin(a)*s*.6;for(const d of[-.6,.6])p+=`<line x1="${mx}" y1="${my}" x2="${mx+Math.cos(a+d)*s*.3}" y2="${my+Math.sin(a+d)*s*.3}"/>`;}
+ h+=`<g stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity="${o}">${p}</g>`;}
+// top left cluster
+branch(-20,120,-0.15,330,1);branch(-30,40,0.55,300,1);branch(90,-30,1.25,260,.95);branch(-40,230,-0.45,230,.85);
+// top right cluster
+branch(1020,120,Math.PI+0.15,330,1);branch(1030,40,Math.PI-0.55,300,1);branch(910,-30,Math.PI-1.25,260,.95);branch(1040,230,Math.PI+0.45,230,.85);
+// bottom garland
+for(let x=-60;x<1080;x+=150){branch(x,1530,-1.35+r()*.5,170+r()*30,.9);}
+orn(200,150,34,'op',0);orn(285,95,24,'og',0);orn(120,250,26,'or',0);
+orn(800,150,34,'op',0);orn(715,95,24,'og',0);orn(880,250,26,'or',0);
+orn(120,1370,32,'or',0);orn(260,1425,26,'og',0);orn(450,1440,30,'op',0);orn(620,1420,26,'og',0);orn(780,1400,34,'op',0);orn(905,1350,24,'or',0);
+for(let i=0;i<70;i++){h+=`<circle cx="${r()*1000}" cy="${r()*1500}" r="${1.5+r()*3.5}" fill="#fff" opacity="${.5+r()*.5}"/>`;}
+[[90,520,22],[905,470,18],[60,880,16],[935,820,24],[120,1180,14],[880,1110,16],[420,60,14],[580,55,12]].forEach(f=>flake(f[0],f[1],f[2],.95));
+S.innerHTML=h;})();
+</script></body></html>
