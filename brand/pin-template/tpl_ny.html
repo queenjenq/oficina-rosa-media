@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@1,500&family=Montserrat:wght@500;700&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1000px;height:1500px;background:radial-gradient(ellipse at 50% 38%,#fffaf1 0%,#f8e6da 50%,#ecd0c4 100%);font-family:Montserrat;position:relative;overflow:hidden}
+svg.deco{position:absolute;left:0;top:0;width:1000px;height:1500px}
+.frame{position:absolute;inset:34px;border:2px solid rgba(176,140,90,.55);border-radius:34px}
+.wrap{position:absolute;inset:0 0 70px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 100px}
+.bow{width:360px;margin-bottom:26px;filter:drop-shadow(0 10px 14px rgba(170,90,110,.25))}
+.kick{letter-spacing:.32em;font-weight:700;font-size:25px;color:#9e3d4a}
+.script{font-family:'Great Vibes';font-size:92px;color:#b0453f;margin:2px 0 14px}
+.h{font-family:'Playfair Display';font-weight:700;font-size:100px;line-height:1.03;color:#4a1f2a}
+.h2{font-style:italic;color:#b0453f}
+.sub{font-family:'Cormorant Garamond';font-style:italic;font-size:44px;color:#5b3a3f;margin-top:28px;line-height:1.15}
+.btn{margin-top:54px;background:linear-gradient(180deg,#c2505a,#93303e);color:#fff;font-weight:700;font-size:34px;padding:24px 60px;border-radius:60px;box-shadow:0 14px 30px rgba(140,40,60,.3);border:2px solid #e3c27a}
+.url{font-family:'Playfair Display';font-weight:700;font-size:38px;color:#4a1f2a;margin-top:36px}
+.tag{font-size:23px;color:#8a5a55;margin-top:10px}
+</style></head><body>
+<svg class="deco" id="deco" viewBox="0 0 1000 1500"></svg>
+<div class="frame"></div><div class="wrap">
+<img class="bow" src="data:image/png;base64,{{BOW}}">
+<div class="kick">{{KICK}}</div><div class="script">{{SCRIPT}}</div>
+<div class="h">{{H1}}<br><span class="h2">{{H2}}</span></div>
+<div class="sub">{{SUB}}</div><div class="btn">{{BTN}}</div>
+<div class="url">{{URL}}</div><div class="tag">La China · Oficina Rosa</div>
+</div>
+<script>(()=>{
+let seed=11;const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+const S=document.getElementById('deco');let h='';
+h+=`<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a77d2f"/><stop offset=".45" stop-color="#f6e2a6"/><stop offset=".6" stop-color="#e1bd6a"/><stop offset="1" stop-color="#9a6f26"/></linearGradient>
+<radialGradient id="bg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff4cf"/><stop offset=".5" stop-color="#e1bd6a"/><stop offset="1" stop-color="#a77d2f"/></radialGradient>
+<radialGradient id="bp" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe3ec"/><stop offset=".5" stop-color="#ef9fb8"/><stop offset="1" stop-color="#c9607f"/></radialGradient>
+<radialGradient id="bb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e88a96"/><stop offset=".5" stop-color="#9e2f44"/><stop offset="1" stop-color="#5e1424"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff8e0" stop-opacity=".9"/><stop offset="1" stop-color="#fff8e0" stop-opacity="0"/></radialGradient></defs>`;
+// big faint 2027 behind
+h+=`<text x="500" y="1010" text-anchor="middle" font-family="Playfair Display" font-weight="700" font-size="430" fill="url(#gold)" opacity=".13">2027</text>`;
+function balloon(x,y,rx,g,tilt){
+  const ry=rx*1.22;
+  h+=`<path d="M${x} ${y+ry} q ${-18} 60 ${8} 120 q ${20} 50 ${-6} 110" stroke="#c9a456" stroke-width="2" fill="none"/>`;
+  h+=`<g transform="rotate(${tilt} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${g})"/>
+  <path d="M${x-9} ${y+ry+10} L${x} ${y+ry-2} L${x+9} ${y+ry+10}Z" fill="url(#${g})"/>
+  <ellipse cx="${x-rx*.38}" cy="${y-ry*.42}" rx="${rx*.18}" ry="${ry*.28}" fill="#fff" opacity=".55" transform="rotate(-25 ${x-rx*.38} ${y-ry*.42})"/></g>`;
+}
+function star(x,y,s,o){h+=`<path d="M${x} ${y-s} Q${x+s*.18} ${y-s*.18} ${x+s} ${y} Q${x+s*.18} ${y+s*.18} ${x} ${y+s} Q${x-s*.18} ${y+s*.18} ${x-s} ${y} Q${x-s*.18} ${y-s*.18} ${x} ${y-s}Z" fill="url(#gold)" opacity="${o}"/>`;}
+function streamer(x0,y0,len,col,amp){let d=`M${x0} ${y0}`;for(let i=1;i<=8;i++){d+=` Q ${x0+(i%2?amp:-amp)} ${y0+len*(i-.5)/8} ${x0} ${y0+len*i/8}`;}
+  h+=`<path d="${d}" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>`;}
+// streamers from top corners
+streamer(70,-10,330,'url(#gold)',26);streamer(140,-10,230,'#c9607f',20);streamer(930,-10,330,'url(#gold)',26);streamer(860,-10,240,'#9e2f44',20);
+// balloons clusters
+balloon(150,190,62,'bg',-10);balloon(260,130,48,'bp',8);balloon(95,330,44,'bb',-4);
+balloon(850,190,62,'bp',10);balloon(740,130,48,'bg',-8);balloon(905,330,44,'bg',4);
+// confetti
+const cols=['#e1bd6a','#c9a456','#f3dc9a','#ef9fb8','#c9607f','#9e2f44','#fff'];
+for(let i=0;i<150;i++){const x=r()*1000,y=r()*1500; if(x>130&&x<870&&y>380&&y<1300&&r()<.8) continue;
+  const c=cols[Math.floor(r()*cols.length)],a=r()*180;
+  if(r()<.55) h+=`<rect x="${x}" y="${y}" width="${6+r()*10}" height="${3+r()*5}" fill="${c}" transform="rotate(${a} ${x} ${y})" opacity="${.6+r()*.4}"/>`;
+  else h+=`<circle cx="${x}" cy="${y}" r="${2+r()*4}" fill="${c}" opacity="${.6+r()*.4}"/>`;}
+// bottom gold sparkle band
+for(let i=0;i<22;i++){const x=r()*1000,y=1330+r()*170;h+=`<circle cx="${x}" cy="${y}" r="${18+r()*30}" fill="url(#glow)"/>`;}
+[[90,560,26],[910,520,22],[70,930,18],[935,880,28],[140,1240,22],[860,1200,18],[200,1420,30],[500,1450,22],[800,1420,30],[420,70,14],[580,60,16]].forEach(s=>star(s[0],s[1],s[2],.95));
+for(let i=0;i<40;i++){h+=`<circle cx="${r()*1000}" cy="${r()*1500}" r="${1+r()*2.2}" fill="#fff" opacity="${.6+r()*.4}"/>`;}
+S.innerHTML=h;})();
+</script></body></html>
